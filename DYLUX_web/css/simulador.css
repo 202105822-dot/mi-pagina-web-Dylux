@@ -1,0 +1,667 @@
+
+/* =========================================
+   1. ESTRUCTURA GENERAL
+   ========================================= */
+
+.simulator-page {
+    width: min(1280px, 92%);
+    margin: 0 auto;
+    padding: 48px 0 75px;
+}
+
+.simulator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.simulator-heading h1 {
+    font-size: 2.7rem;
+    margin: 6px 0;
+}
+
+.simulator-heading p {
+    color: var(--muted);
+}
+
+.simulator-layout {
+    display: grid;
+    grid-template-columns: 1.25fr .85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* =========================================
+   2. PANELES
+   ========================================= */
+
+.preview-panel,
+.options-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 35px rgba(50, 38, 22, .05);
+}
+
+.preview-panel {
+    padding: 18px;
+}
+
+.options-panel {
+    padding: 25px;
+}
+
+.preview-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-button {
+    background: #eee5d8;
+    color: #654d2f;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.subtle-button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+/* =========================================
+   3. ÁREA DE VISUALIZACIÓN DE LA PARED
+   ========================================= */
+
+.wall-canvas {
+    position: relative;
+    width: 100%;
+    height: 510px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #e2d7c8,
+        #c8b8a4 55%,
+        #a9947a
+    );
+
+    border: 1px solid #d4c5b2;
+}
+
+/* Efecto visual sobre la fotografía */
+
+.wall-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.15),
+            transparent 40%,
+            rgba(56,43,30,.1)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(67,48,29,.18),
+            transparent 40%
+        );
+}
+
+/* =========================================
+   4. FOTOGRAFÍA SUBIDA POR EL USUARIO
+   ========================================= */
+
+#wall-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Evita que una imagen oculta aparezca */
+
+#wall-photo[hidden],
+.wall-placeholder[hidden] {
+    display: none !important;
+}
+
+/* Mensaje cuando todavía no se ha subido una foto */
+
+.wall-placeholder {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    color: #655747;
+    text-align: center;
+    padding: 20px;
+}
+
+.wall-placeholder span {
+    font-size: 2.5rem;
+}
+
+.wall-placeholder strong {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+}
+
+.wall-placeholder small {
+    max-width: 260px;
+}
+
+/* =========================================
+   5. ESPEJO LED EN LA VISTA PREVIA
+   ========================================= */
+
+.mirror-preview {
+    position: absolute;
+    z-index: 3;
+
+    width: 190px;
+    height: 190px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    border: 8px solid #f9e7c9;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #aeb6b0,
+        #58625e 50%,
+        #c1c4bc
+    );
+
+    box-shadow:
+        0 0 18px 6px var(--mirror-glow),
+        inset 0 0 22px rgba(255,255,255,.4);
+
+    cursor: grab;
+    touch-action: none;
+}
+
+.mirror-preview:active {
+    cursor: grabbing;
+}
+
+/* Si utilizas imágenes reales de espejos */
+
+#mirror-product {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Reflejo del cristal */
+
+.mirror-glass {
+    position: absolute;
+    inset: 8px;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        125deg,
+        rgba(255,255,255,.3),
+        transparent 42%,
+        rgba(255,255,255,.08)
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   6. FORMAS DE LOS ESPEJOS
+   ========================================= */
+
+.mirror-preview.shape-round {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+}
+
+.mirror-preview.shape-rect {
+    width: 200px;
+    height: 155px;
+    border-radius: 5px;
+}
+
+.mirror-preview.shape-oval {
+    width: 155px;
+    height: 205px;
+    border-radius: 50%;
+}
+
+.mirror-preview.shape-capsule {
+    width: 145px;
+    height: 230px;
+    border-radius: 100px;
+}
+
+/* =========================================
+   7. ILUMINACIÓN LED
+   ========================================= */
+
+.mirror-preview.light-warm {
+    --mirror-glow: #ffdda1;
+}
+
+.mirror-preview.light-neutral {
+    --mirror-glow: #fff;
+}
+
+.mirror-preview.light-cool {
+    --mirror-glow: #b8e4ff;
+}
+
+/* =========================================
+   8. CONTROLES DE VISTA PREVIA
+   ========================================= */
+
+.preview-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 4;
+
+    background: rgba(255,253,250,.8);
+    padding: 6px 10px;
+
+    font-size: .7rem;
+    color: #62584b;
+    border-radius: 3px;
+}
+
+.zoom-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 2px 5px;
+
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.zoom-control input {
+    flex: 1;
+    accent-color: var(--gold);
+}
+
+.preview-disclaimer {
+    font-size: .7rem;
+    color: #91877a;
+    margin-top: 8px;
+}
+
+/* =========================================
+   9. TÍTULOS Y OPCIONES
+   ========================================= */
+
+.options-title {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 17px;
+    margin-bottom: 18px;
+}
+
+.options-title h2 {
+    font-size: 1.7rem;
+    margin: 6px 0;
+}
+
+.options-title p {
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+.option-group {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.group-label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   10. SELECCIÓN DE MODELOS
+   ========================================= */
+
+.model-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.model-option {
+    border: 1px solid var(--line);
+    background: #fff;
+
+    padding: 9px 3px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    font-size: .68rem;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.model-option.selected {
+    border-color: var(--gold);
+    background: #f7f0e5;
+    color: var(--gold-dark);
+}
+
+/* Miniaturas de modelos */
+
+.mini-mirror {
+    display: block;
+    width: 29px;
+    height: 29px;
+
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 7px #e8c995;
+}
+
+.mini-round {
+    border-radius: 50%;
+}
+
+.mini-rect {
+    width: 25px;
+    height: 31px;
+    border-radius: 2px;
+}
+
+.mini-oval {
+    width: 24px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.mini-capsule {
+    width: 23px;
+    height: 34px;
+    border-radius: 30px;
+}
+
+/* =========================================
+   11. OPCIONES DE ILUMINACIÓN Y ACABADOS
+   ========================================= */
+
+.choice-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.choice {
+    border: 1px solid var(--line);
+    background: #fff;
+
+    padding: 10px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    cursor: pointer;
+    font-size: .75rem;
+}
+
+.choice.selected {
+    border-color: var(--gold);
+    background: #f8f2e8;
+}
+
+.choice small {
+    font-size: .65rem;
+    color: var(--muted);
+}
+
+/* Colores de LED */
+
+.light-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #d9d0c3;
+}
+
+.light-dot.warm {
+    background: #ffd89a;
+    box-shadow: 0 0 10px #e7bd77;
+}
+
+.light-dot.neutral {
+    background: #fff;
+}
+
+.light-dot.cool {
+    background: #b8e4ff;
+    box-shadow: 0 0 10px #a6d8f2;
+}
+
+/* =========================================
+   12. CAMPOS Y MEDIDAS
+   ========================================= */
+
+.options-panel select,
+.measure-row input {
+    width: 100%;
+    padding: 10px 11px;
+
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+
+    color: var(--ink);
+    font-size: .82rem;
+}
+
+.field-note {
+    display: block;
+    color: #938878;
+    font-size: .68rem;
+    margin-top: 6px;
+}
+
+.measure-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.measure-row label {
+    font-size: .72rem;
+    color: var(--muted);
+}
+
+.measure-row input {
+    display: block;
+    margin-top: 5px;
+}
+
+/* =========================================
+   13. EXTRAS
+   ========================================= */
+
+.extras-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .78rem;
+}
+
+.check-option input {
+    accent-color: var(--gold);
+}
+
+.extras-row .field-note {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   14. PRECIO
+   ========================================= */
+
+.price-card {
+    margin-top: 18px;
+
+    background: #302b24;
+    color: white;
+
+    padding: 17px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price-card small {
+    display: block;
+    color: #d4c7b5;
+    font-size: .65rem;
+    letter-spacing: .15em;
+}
+
+.price-card strong {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: #edcf9f;
+}
+
+.price-card > span {
+    font-size: .68rem;
+    color: #d4c7b5;
+}
+
+/* =========================================
+   15. BOTONES Y ACCIONES
+   ========================================= */
+
+.sim-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+}
+
+.form-link {
+    text-align: center;
+    font-size: .75rem;
+    color: var(--gold-dark);
+    margin-top: 3px;
+}
+
+.form-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   16. TABLETS
+   ========================================= */
+
+@media (max-width: 950px) {
+
+    .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .wall-canvas {
+        height: 440px;
+    }
+}
+
+/* =========================================
+   17. CELULARES
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .simulator-page {
+        width: 94%;
+        padding-top: 30px;
+    }
+
+    .simulator-heading {
+        display: block;
+    }
+
+    .simulator-heading .text-link {
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .simulator-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .preview-panel,
+    .options-panel {
+        padding: 13px;
+    }
+
+    .wall-canvas {
+        height: 350px;
+    }
+
+    .preview-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .model-options {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
